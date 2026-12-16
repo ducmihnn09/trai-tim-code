@@ -352,6 +352,17 @@
         dom.musicBtn.setAttribute('aria-pressed', 'false');
       }
     });
+    // Tự phát nhạc ngay khi bấm nút Run the program (lần chạm đầu tiên của người xem)
+    dom.runBtn.addEventListener('click', function () {
+      if (!bgm.paused) return;
+      var p = bgm.play();
+      if (p && typeof p.then === 'function') {
+        p.then(
+          function () { dom.musicBtn.setAttribute('aria-pressed', 'true'); },
+          function () { dom.musicBtn.setAttribute('aria-pressed', 'false'); }
+        );
+      } else dom.musicBtn.setAttribute('aria-pressed', 'true');
+    });
   }
 
   function bindEvents() {
